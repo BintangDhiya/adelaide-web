@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutGrid,
     Network,
@@ -14,10 +14,11 @@ import {
     Sparkles,
     Briefcase,
     User,
+    LogOut,
     type LucideIcon,
 } from "lucide-react";
-
-export type UserRole = "ADMIN_HR" | "SUPER_ADMIN" | "EMPLOYEE";
+import { ROLE_COOKIE_NAME, type UserRole } from "@/lib/rbac";
+import Image from "next/image";
 
 interface NavItem {
     label: string;
@@ -97,7 +98,14 @@ interface SidebarProps {
 
 export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
     const pathname = usePathname();
+    const router = useRouter();
     const currentSection = ROLE_MENU_CONFIG[role];
+
+    const handleLogout = () => {
+        document.cookie = `${ROLE_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+        router.push("/login");
+        router.refresh();
+    };
 
     return (
         <aside className="w-64 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between min-h-screen sticky top-0">
@@ -106,7 +114,13 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
                 <div className="p-5 border-b border-slate-100 flex items-center gap-3">
                     <div className="w-12 h-10 rounded-xl border border-slate-200/80 flex items-center justify-center shrink-0 bg-slate-50/50">
             <span className="text-[10px] font-extrabold text-blue-900 tracking-tighter">
-              PERURI
+              <Image
+                  src="/logo.png"
+                  alt="Company Logo"
+                  width={140}
+                  height={40}
+                  style={{objectFit: 'contain'}}
+              />
             </span>
                     </div>
                     <div>
@@ -157,8 +171,8 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
                 </nav>
             </div>
 
-            {/* Bottom Info Card */}
-            <div className="p-4">
+            {/* Bottom Info Card + Logout Button */}
+            <div className="p-4 space-y-2.5">
                 <div className="rounded-2xl bg-adelaide-gradient p-4 text-white shadow-md shadow-indigo-500/15">
                     <div className="text-sm font-extrabold tracking-tight">
                         ADELAIDE v1.0
@@ -168,6 +182,15 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
                         pop-up bersifat simulasi.
                     </p>
                 </div>
+
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50/70 border border-slate-200/80 transition-colors cursor-pointer"
+                >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Keluar / Ganti Role</span>
+                </button>
             </div>
         </aside>
     );
