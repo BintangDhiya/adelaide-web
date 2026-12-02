@@ -1,0 +1,174 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+    LayoutGrid,
+    Network,
+    FileSpreadsheet,
+    Users,
+    Monitor,
+    Target,
+    Award,
+    UserCheck,
+    Sparkles,
+    Briefcase,
+    User,
+    type LucideIcon,
+} from "lucide-react";
+
+export type UserRole = "ADMIN_HR" | "SUPER_ADMIN" | "EMPLOYEE";
+
+interface NavItem {
+    label: string;
+    href: string;
+    icon: LucideIcon;
+}
+
+interface RoleSectionConfig {
+    sectionTitle: string;
+    badgeClass: string;
+    items: NavItem[];
+}
+
+const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
+    ADMIN_HR: {
+        sectionTitle: "TAMPILAN ADMIN / HR",
+        badgeClass:
+            "bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-bold inline-block",
+        items: [
+            { label: "Dashboard", href: "/dashboard", icon: LayoutGrid },
+            { label: "Struktur Organisasi", href: "/struktur-organisasi", icon: Network },
+            { label: "Job Profile", href: "/job-profile", icon: FileSpreadsheet },
+            { label: "Direktori Karyawan", href: "/direktori-karyawan", icon: Users },
+            { label: "Direktori Kompetensi", href: "/kompetensi", icon: Monitor },
+            { label: "TNA", href: "/tna", icon: Target },
+            { label: "Skema Sertifikasi", href: "/sertifikasi", icon: Award },
+        ],
+    },
+    SUPER_ADMIN: {
+        sectionTitle: "TAMPILAN SUPER ADMIN",
+        badgeClass:
+            "bg-slate-900 text-white px-3 py-1 rounded-full font-bold inline-block",
+        items: [
+            { label: "Dashboard", href: "/super-admin/dashboard", icon: LayoutGrid },
+            { label: "Direktori Karyawan", href: "/super-admin/karyawan", icon: Users },
+            {
+                label: "Kelola Pengguna & Peran",
+                href: "/super-admin/pengguna-peran",
+                icon: UserCheck,
+            },
+        ],
+    },
+    EMPLOYEE: {
+        sectionTitle: "TAMPILAN PEGAWAI / USER",
+        badgeClass:
+            "bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full font-bold inline-block",
+        items: [
+            { label: "Dashboard Saya", href: "/employee/dashboard", icon: LayoutGrid },
+            {
+                label: "Rekomendasi AI Saya",
+                href: "/employee/rekomendasi-ai",
+                icon: Sparkles,
+            },
+            {
+                label: "Struktur Organisasi",
+                href: "/employee/struktur-organisasi",
+                icon: Network,
+            },
+            {
+                label: "Job Profile Saya",
+                href: "/employee/job-profile",
+                icon: FileSpreadsheet,
+            },
+            {
+                label: "Job Family Saya",
+                href: "/employee/job-family",
+                icon: Briefcase,
+            },
+            { label: "Profil Saya", href: "/employee/profil", icon: User },
+        ],
+    },
+};
+
+interface SidebarProps {
+    role?: UserRole;
+}
+
+export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
+    const pathname = usePathname();
+    const currentSection = ROLE_MENU_CONFIG[role];
+
+    return (
+        <aside className="w-64 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between min-h-screen sticky top-0">
+            <div>
+                {/* Brand Header */}
+                <div className="p-5 border-b border-slate-100 flex items-center gap-3">
+                    <div className="w-12 h-10 rounded-xl border border-slate-200/80 flex items-center justify-center shrink-0 bg-slate-50/50">
+            <span className="text-[10px] font-extrabold text-blue-900 tracking-tighter">
+              PERURI
+            </span>
+                    </div>
+                    <div>
+                        <div className="font-extrabold text-sm text-slate-900 tracking-tight">
+                            ADELAIDE
+                        </div>
+                        <p className="text-[11px] text-slate-400 leading-tight mt-0.5">
+                            Manajemen Talenta · Perum Peruri
+                        </p>
+                    </div>
+                </div>
+
+                {/* Single Active Role Navigation */}
+                <nav className="px-3 py-5">
+                    <div className="px-2 mb-3">
+            <span
+                className={`text-[10px] tracking-wider ${currentSection.badgeClass}`}
+            >
+              {currentSection.sectionTitle}
+            </span>
+                    </div>
+
+                    <div className="space-y-1">
+                        {currentSection.items.map((item) => {
+                            const Icon = item.icon;
+                            const isActive = pathname === item.href;
+
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
+                                        isActive
+                                            ? "bg-indigo-50/90 text-indigo-600 font-semibold"
+                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
+                                    }`}
+                                >
+                                    <Icon
+                                        className={`w-4 h-4 shrink-0 ${
+                                            isActive ? "text-indigo-600" : "text-indigo-400"
+                                        }`}
+                                    />
+                                    <span className="truncate">{item.label}</span>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </nav>
+            </div>
+
+            {/* Bottom Info Card */}
+            <div className="p-4">
+                <div className="rounded-2xl bg-adelaide-gradient p-4 text-white shadow-md shadow-indigo-500/15">
+                    <div className="text-sm font-extrabold tracking-tight">
+                        ADELAIDE v1.0
+                    </div>
+                    <p className="text-[11px] text-white/90 leading-relaxed mt-1">
+                        Wireframe Manajemen Talenta Perum Peruri — seluruh data &
+                        pop-up bersifat simulasi.
+                    </p>
+                </div>
+            </div>
+        </aside>
+    );
+}
