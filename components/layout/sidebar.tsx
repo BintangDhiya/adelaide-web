@@ -18,7 +18,6 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import { ROLE_COOKIE_NAME, type UserRole } from "@/lib/rbac";
-import Image from "next/image";
 
 interface NavItem {
     label: string;
@@ -92,6 +91,12 @@ const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
     },
 };
 
+const MINI_PROFILE = {
+    initials: "RS",
+    name: "Rian Saputra",
+    np: "08812",
+};
+
 interface SidebarProps {
     role?: UserRole;
 }
@@ -108,19 +113,13 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
     };
 
     return (
-        <aside className="w-64 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between min-h-screen sticky top-0">
+        <aside className="w-64 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between h-full overflow-y-auto">
             <div>
                 {/* Brand Header */}
                 <div className="p-5 border-b border-slate-100 flex items-center gap-3">
                     <div className="w-12 h-10 rounded-xl border border-slate-200/80 flex items-center justify-center shrink-0 bg-slate-50/50">
             <span className="text-[10px] font-extrabold text-blue-900 tracking-tighter">
-              <Image
-                  src="/logo.png"
-                  alt="Company Logo"
-                  width={140}
-                  height={40}
-                  style={{objectFit: 'contain'}}
-              />
+              PERURI
             </span>
                     </div>
                     <div>
@@ -171,7 +170,7 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
                 </nav>
             </div>
 
-            {/* Bottom Info Card + Logout Button */}
+            {/* Bottom Info Card + Mini Profile + Logout Button */}
             <div className="p-4 space-y-2.5">
                 <div className="rounded-2xl bg-adelaide-gradient p-4 text-white shadow-md shadow-indigo-500/15">
                     <div className="text-sm font-extrabold tracking-tight">
@@ -181,6 +180,21 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
                         Wireframe Manajemen Talenta Perum Peruri — seluruh data &
                         pop-up bersifat simulasi.
                     </p>
+                </div>
+
+                {/* Mini Profile */}
+                <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70">
+                    <div className="w-9 h-9 rounded-xl bg-adelaide-gradient text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs">
+                        {MINI_PROFILE.initials}
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900 truncate">
+                            {MINI_PROFILE.name}
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-500 truncate">
+                            NP {MINI_PROFILE.np}
+                        </p>
+                    </div>
                 </div>
 
                 <button

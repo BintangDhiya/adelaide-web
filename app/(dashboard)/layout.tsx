@@ -20,25 +20,27 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <div className="min-h-screen flex bg-[#F7F9FC] text-slate-900">
+        <div className="h-screen overflow-hidden flex bg-[#F7F9FC] text-slate-900">
             <Sidebar role={role} />
-            <main className="flex-1 min-w-0 p-6 lg:p-8">{children}</main>
+            <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 lg:p-8">
+                {children}
+            </main>
         </div>
     );
 }
 
 function DashboardFallback() {
     return (
-        <div className="min-h-screen flex bg-[#F7F9FC]">
-            <div className="w-64 shrink-0 bg-white border-r border-slate-200/80 animate-pulse" />
-            <div className="flex-1 p-6 lg:p-8" />
+        <div className="h-screen overflow-hidden flex bg-[#F7F9FC]">
+            <div className="w-64 shrink-0 h-full bg-white border-r border-slate-200/80 animate-pulse" />
+            <div className="flex-1 h-full overflow-y-auto p-6 lg:p-8" />
         </div>
     );
 }
 
 export default function DashboardLayout({
-                                            children,
-                                        }: {
+    children,
+} : {
     children: React.ReactNode;
 }) {
     return (
