@@ -23,15 +23,22 @@ export default function LoginPage() {
     const [selectedRole, setSelectedRole] = useState<UserRole>("EMPLOYEE");
     const [identifier, setIdentifier] = useState("");
     const [password, setPassword] = useState("");
+    const [invalid, setInvalid] = useState(false);
 
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
+        if (password === "" || identifier === "") {
+            setInvalid(true)
+        } else {
+            // Simpan role aktif ke cookie untuk simulasi sesi & route guard
+            document.cookie = `${ROLE_COOKIE_NAME}=${selectedRole}; path=/; max-age=86400; SameSite=Lax`;
 
-        // Simpan role aktif ke cookie untuk simulasi sesi & route guard
-        document.cookie = `${ROLE_COOKIE_NAME}=${selectedRole}; path=/; max-age=86400; SameSite=Lax`;
-
-        router.push(DEFAULT_HOME_BY_ROLE[selectedRole]);
-        router.refresh();
+            setPassword("");
+            setIdentifier("");
+            setInvalid(false);
+            router.push(DEFAULT_HOME_BY_ROLE[selectedRole]);
+            router.refresh();
+        }
     };
 
     return (
@@ -71,6 +78,7 @@ export default function LoginPage() {
                             type="text"
                             placeholder="Masukkan NIP atau email"
                             value={identifier}
+                            aria-invalid={identifier === "" ? invalid : false}
                             onChange={(e) => setIdentifier(e.target.value)}
                             className="h-11 rounded-xl bg-slate-50/70 border-slate-200 focus-visible:ring-indigo-500"
                         />
@@ -88,6 +96,7 @@ export default function LoginPage() {
                             type="password"
                             placeholder="••••••••"
                             value={password}
+                            aria-invalid={password === "" ? invalid : false}
                             onChange={(e) => setPassword(e.target.value)}
                             className="h-11 rounded-xl bg-slate-50/70 border-slate-200 focus-visible:ring-indigo-500"
                         />
