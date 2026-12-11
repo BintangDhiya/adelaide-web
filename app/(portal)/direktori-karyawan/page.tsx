@@ -1,4 +1,3 @@
-// app/(dashboard)/direktori-karyawan/page.tsx
 import { EmployeeDirectoryView } from "@/components/employees/employee-directory-view";
 
 export default function AdminEmployeeDirectoryPage() {

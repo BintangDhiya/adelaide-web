@@ -11,7 +11,7 @@ function parseRole(value?: string): UserRole | null {
     return null;
 }
 
-async function DashboardShell({ children }: { children: React.ReactNode }) {
+async function PortalShell({ children }: { children: React.ReactNode }) {
     const cookieStore = await cookies();
     const role = parseRole(cookieStore.get(ROLE_COOKIE_NAME)?.value);
 
@@ -29,7 +29,7 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
     );
 }
 
-function DashboardFallback() {
+function PortalFallback() {
     return (
         <div className="h-screen overflow-hidden flex bg-[#F7F9FC]">
             <div className="w-64 shrink-0 h-full bg-white border-r border-slate-200/80 animate-pulse" />
@@ -38,14 +38,14 @@ function DashboardFallback() {
     );
 }
 
-export default function DashboardLayout({
+export default function PortalLayout({
     children,
 } : {
     children: React.ReactNode;
 }) {
     return (
-        <Suspense fallback={<DashboardFallback />}>
-            <DashboardShell>{children}</DashboardShell>
+        <Suspense fallback={<PortalFallback />}>
+            <PortalShell>{children}</PortalShell>
         </Suspense>
     );
 }
