@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -15,8 +16,32 @@ import {
     Briefcase,
     User,
     LogOut,
+    ChevronsUpDown,
+    ShieldCheck,
     type LucideIcon,
 } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from "@/components/ui/sidebar";
 import { ROLE_COOKIE_NAME, type UserRole } from "@/lib/rbac";
 
 interface NavItem {
@@ -25,17 +50,16 @@ interface NavItem {
     icon: LucideIcon;
 }
 
-interface RoleSectionConfig {
-    sectionTitle: string;
-    badgeClass: string;
+interface RoleNavigationConfig {
+    roleLabel: string;
+    groupLabel: string;
     items: NavItem[];
 }
 
-const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
+const ROLE_NAVIGATION: Record<UserRole, RoleNavigationConfig> = {
     ADMIN_HR: {
-        sectionTitle: "TAMPILAN ADMIN / HR",
-        badgeClass:
-            "bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-bold inline-block",
+        roleLabel: "Admin / HR",
+        groupLabel: "Menu Admin / HR",
         items: [
             { label: "Dashboard", href: "/dashboard", icon: LayoutGrid },
             { label: "Struktur Organisasi", href: "/struktur-organisasi", icon: Network },
@@ -47,9 +71,8 @@ const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
         ],
     },
     SUPER_ADMIN: {
-        sectionTitle: "TAMPILAN SUPER ADMIN",
-        badgeClass:
-            "bg-slate-900 text-white px-3 py-1 rounded-full font-bold inline-block",
+        roleLabel: "Super Admin",
+        groupLabel: "Menu Super Admin",
         items: [
             { label: "Dashboard", href: "/super-admin/dashboard", icon: LayoutGrid },
             { label: "Direktori Karyawan", href: "/super-admin/karyawan", icon: Users },
@@ -61,9 +84,8 @@ const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
         ],
     },
     EMPLOYEE: {
-        sectionTitle: "TAMPILAN PEGAWAI / USER",
-        badgeClass:
-            "bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full font-bold inline-block",
+        roleLabel: "Pegawai",
+        groupLabel: "Menu Pegawai",
         items: [
             { label: "Dashboard Saya", href: "/employee/dashboard", icon: LayoutGrid },
             {
@@ -91,20 +113,20 @@ const ROLE_MENU_CONFIG: Record<UserRole, RoleSectionConfig> = {
     },
 };
 
-const MINI_PROFILE = {
+const CURRENT_USER = {
     initials: "RS",
     name: "Rian Saputra",
     np: "08812",
 };
 
-interface SidebarProps {
+interface AppSidebarProps {
     role?: UserRole;
 }
 
-export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
+export function AppSidebar({ role = "ADMIN_HR" }: AppSidebarProps) {
     const pathname = usePathname();
     const router = useRouter();
-    const currentSection = ROLE_MENU_CONFIG[role];
+    const config = ROLE_NAVIGATION[role];
 
     const handleLogout = () => {
         document.cookie = `${ROLE_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
@@ -113,99 +135,167 @@ export function Sidebar({ role = "ADMIN_HR" }: SidebarProps) {
     };
 
     return (
-        <aside className="w-64 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between h-full overflow-y-auto">
-            <div>
-                {/* Brand Header */}
-                <div className="p-5 border-b border-slate-100 flex items-center gap-3">
-                    <div className="w-12 h-10 rounded-xl border border-slate-200/80 flex items-center justify-center shrink-0 bg-slate-50/50">
-            <span className="text-[10px] font-extrabold text-blue-900 tracking-tighter">
-              PERURI
-            </span>
-                    </div>
-                    <div>
-                        <div className="font-extrabold text-sm text-slate-900 tracking-tight">
-                            ADELAIDE
-                        </div>
-                        <p className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                            Manajemen Talenta · Perum Peruri
-                        </p>
-                    </div>
-                </div>
+        <Sidebar
+            collapsible="icon"
+            className="border-r border-slate-200 bg-white text-slate-900"
+        >
+            {/* Top Brand Header: ADELAIDE + Logo Peruri */}
+            <SidebarHeader className="border-b border-slate-100">
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton
+                            size="lg"
+                            render={<Link href={config.items[0]?.href ?? "/dashboard"} />}
+                            className="hover:bg-slate-50 data-[state=open]:bg-slate-50"
+                        >
+                            <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white overflow-hidden">
+                                <Image
+                                    src="/logo.png"
+                                    alt="Logo Peruri"
+                                    width={28}
+                                    height={28}
+                                    className="object-contain"
+                                />
+                            </div>
+                            <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate text-sm font-semibold tracking-tight text-slate-900">
+                  ADELAIDE
+                </span>
+                                <span className="truncate text-[11px] text-slate-500">
+                  Perum Peruri
+                </span>
+                            </div>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
 
-                {/* Single Active Role Navigation */}
-                <nav className="px-3 py-5">
-                    <div className="px-2 mb-3">
-            <span
-                className={`text-[10px] tracking-wider ${currentSection.badgeClass}`}
-            >
-              {currentSection.sectionTitle}
-            </span>
-                    </div>
+            {/* Main Role Navigation */}
+            <SidebarContent>
+                <SidebarGroup>
+                    <SidebarGroupLabel className="text-xs font-medium text-slate-400">
+                        {config.groupLabel}
+                    </SidebarGroupLabel>
+                    <SidebarGroupContent>
+                        <SidebarMenu className="gap-0.5">
+                            {config.items.map((item) => {
+                                const Icon = item.icon;
+                                const isActive = pathname === item.href;
 
-                    <div className="space-y-1">
-                        {currentSection.items.map((item) => {
-                            const Icon = item.icon;
-                            const isActive = pathname === item.href;
+                                return (
+                                    <SidebarMenuItem key={item.href}>
+                                        <SidebarMenuButton
+                                            isActive={isActive}
+                                            tooltip={item.label}
+                                            render={<Link href={item.href} />}
+                                            className={
+                                                isActive
+                                                    ? "bg-slate-100 text-slate-900 font-medium"
+                                                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                            }
+                                        >
+                                            <Icon className="size-4 shrink-0" />
+                                            <span>{item.label}</span>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                );
+                            })}
+                        </SidebarMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+            </SidebarContent>
 
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
-                                        isActive
-                                            ? "bg-indigo-50/90 text-indigo-600 font-semibold"
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
-                                    }`}
-                                >
-                                    <Icon
-                                        className={`w-4 h-4 shrink-0 ${
-                                            isActive ? "text-indigo-600" : "text-indigo-400"
-                                        }`}
+            {/* Bottom Mini Profile + Flyout Dropdown */}
+            <SidebarFooter className="border-t border-slate-100 p-2">
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger
+                                render={
+                                    <SidebarMenuButton
+                                        size="lg"
+                                        className="rounded-lg hover:bg-slate-100/80 data-[state=open]:bg-slate-100 cursor-pointer"
                                     />
-                                    <span className="truncate">{item.label}</span>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </nav>
-            </div>
+                                }
+                            >
+                                <Avatar className="size-8 rounded-lg border border-slate-200 bg-slate-100">
+                                    <AvatarFallback className="rounded-lg bg-slate-100 text-xs font-semibold text-slate-800 tabular-nums">
+                                        {CURRENT_USER.initials}
+                                    </AvatarFallback>
+                                </Avatar>
+                                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate text-xs font-semibold text-slate-900">
+                    {CURRENT_USER.name}
+                  </span>
+                                    <span className="truncate text-[11px] text-slate-500 tabular-nums">
+                    {config.roleLabel} &middot; NP {CURRENT_USER.np}
+                  </span>
+                                </div>
+                                <ChevronsUpDown className="ml-auto size-4 text-slate-400" />
+                            </DropdownMenuTrigger>
 
-            {/* Bottom Info Card + Mini Profile + Logout Button */}
-            <div className="p-4 space-y-2.5">
-                <div className="rounded-2xl bg-adelaide-gradient p-4 text-white shadow-md shadow-indigo-500/15">
-                    <div className="text-sm font-extrabold tracking-tight">
-                        ADELAIDE v1.0
-                    </div>
-                    <p className="text-[11px] text-white/90 leading-relaxed mt-1">
-                        Wireframe Manajemen Talenta Perum Peruri — seluruh data &
-                        pop-up bersifat simulasi.
-                    </p>
-                </div>
+                            <DropdownMenuContent
+                                side="right"
+                                align="end"
+                                sideOffset={8}
+                                className="w-56 rounded-lg border-slate-200 bg-white p-1 shadow-md"
+                            >
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel className="p-0 font-normal">
+                                        <div className="flex items-center gap-2.5 px-2 py-2 text-left">
+                                            <Avatar className="size-8 rounded-lg border border-slate-200 bg-slate-100">
+                                                <AvatarFallback className="rounded-lg bg-slate-100 text-xs font-semibold text-slate-800 tabular-nums">
+                                                    {CURRENT_USER.initials}
+                                                </AvatarFallback>
+                                            </Avatar>
+                                            <div className="grid flex-1 text-left leading-tight">
+                        <span className="truncate text-xs font-semibold text-slate-900">
+                          {CURRENT_USER.name}
+                        </span>
+                                                <span className="truncate text-[11px] text-slate-500 tabular-nums">
+                          {config.roleLabel} &middot; NP {CURRENT_USER.np}
+                        </span>
+                                            </div>
+                                        </div>
+                                    </DropdownMenuLabel>
+                                </DropdownMenuGroup>
 
-                {/* Mini Profile */}
-                <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70">
-                    <div className="w-9 h-9 rounded-xl bg-adelaide-gradient text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs">
-                        {MINI_PROFILE.initials}
-                    </div>
-                    <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 truncate">
-                            {MINI_PROFILE.name}
-                        </p>
-                        <p className="text-[11px] font-medium text-slate-500 truncate">
-                            NP {MINI_PROFILE.np}
-                        </p>
-                    </div>
-                </div>
+                                <DropdownMenuSeparator />
 
-                <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50/70 border border-slate-200/80 transition-colors cursor-pointer"
-                >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Keluar / Ganti Role</span>
-                </button>
-            </div>
-        </aside>
+                                <DropdownMenuGroup>
+                                    {role === "EMPLOYEE" && (
+                                        <DropdownMenuItem
+                                            onClick={() => router.push("/employee/profil")}
+                                            className="text-xs text-slate-700 cursor-pointer"
+                                        >
+                                            <User className="size-3.5 mr-2 text-slate-500" />
+                                            <span>Profil Saya</span>
+                                        </DropdownMenuItem>
+                                    )}
+                                    <DropdownMenuItem
+                                        disabled
+                                        className="text-xs text-slate-500 tabular-nums"
+                                    >
+                                        <ShieldCheck className="size-3.5 mr-2 text-slate-400" />
+                                        <span>Peran: {config.roleLabel}</span>
+                                    </DropdownMenuItem>
+                                </DropdownMenuGroup>
+
+                                <DropdownMenuSeparator />
+
+                                <DropdownMenuItem
+                                    variant="destructive"
+                                    onClick={handleLogout}
+                                    className="text-xs cursor-pointer"
+                                >
+                                    <LogOut className="size-3.5 mr-2" />
+                                    <span>Keluar / Ganti Role</span>
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarFooter>
+        </Sidebar>
     );
 }
