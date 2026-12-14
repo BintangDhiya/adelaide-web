@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import {useEffect, useState} from "react";
+import {Button} from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -10,8 +10,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import {Input} from "@/components/ui/input";
+import {Label} from "@/components/ui/label";
 import {
     Select,
     SelectContent,
@@ -132,7 +132,7 @@ export function CompetencyFormDialog({
                                 id="comp-code"
                                 value={values.code}
                                 onChange={(e) =>
-                                    setValues((prev) => ({ ...prev, code: e.target.value }))
+                                    setValues((prev) => ({...prev, code: e.target.value}))
                                 }
                                 placeholder="INT"
                                 className="h-9 rounded-md font-mono text-xs uppercase"
@@ -147,7 +147,7 @@ export function CompetencyFormDialog({
                                 id="comp-name"
                                 value={values.name}
                                 onChange={(e) =>
-                                    setValues((prev) => ({ ...prev, name: e.target.value }))
+                                    setValues((prev) => ({...prev, name: e.target.value}))
                                 }
                                 placeholder="Amanah (Integritas)"
                                 className="h-9 rounded-md text-sm"
@@ -168,7 +168,7 @@ export function CompetencyFormDialog({
                                 }
                             >
                                 <SelectTrigger className="w-full h-9 rounded-md text-xs">
-                                    <SelectValue placeholder="Pilih Kategori" />
+                                    <SelectValue placeholder="Pilih Kategori"/>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {COMPETENCY_CATEGORIES.map((cat) => (
@@ -192,7 +192,7 @@ export function CompetencyFormDialog({
                                 }
                             >
                                 <SelectTrigger className="w-full h-9 rounded-md text-xs">
-                                    <SelectValue placeholder="Pilih Rumpun Jabatan" />
+                                    <SelectValue placeholder="Pilih Rumpun Jabatan"/>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {JOB_FAMILIES.map((jf) => (
@@ -213,7 +213,7 @@ export function CompetencyFormDialog({
                                 onValueChange={handleLevelChange}
                             >
                                 <SelectTrigger className="w-full h-9 rounded-md text-xs tabular-nums">
-                                    <SelectValue placeholder="Pilih Level" />
+                                    <SelectValue placeholder="Pilih Level"/>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {([1, 2, 3, 4, 5] as CompetencyLevelNumber[]).map((lvl) => (
@@ -240,7 +240,7 @@ export function CompetencyFormDialog({
                                 id="comp-level-name"
                                 value={values.levelName}
                                 onChange={(e) =>
-                                    setValues((prev) => ({ ...prev, levelName: e.target.value }))
+                                    setValues((prev) => ({...prev, levelName: e.target.value}))
                                 }
                                 placeholder="Dasar"
                                 className="h-9 rounded-md text-sm"
