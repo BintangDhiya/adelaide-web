@@ -242,7 +242,7 @@ export function AppSidebar({ role = "ADMIN_HR" }: AppSidebarProps) {
                             >
                                 <DropdownMenuGroup>
                                     <DropdownMenuLabel className="p-0 font-normal">
-                                        <div className="flex items-center gap-2.5 px-2 py-2 text-left">
+                                        <div className="flex items-center gap-2.5 text-left">
                                             <Avatar className="size-8 rounded-lg border border-slate-200 bg-slate-100">
                                                 <AvatarFallback className="rounded-lg bg-slate-100 text-xs font-semibold text-slate-800 tabular-nums">
                                                     {CURRENT_USER.initials}
