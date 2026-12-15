@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import { EmployeeTable } from "@/components/employees/employee-table";
+import { EmployeeTable } from "@/components/employees-directory/employee-table";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,

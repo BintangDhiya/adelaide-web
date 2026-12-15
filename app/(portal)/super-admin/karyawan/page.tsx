@@ -1,4 +1,4 @@
-import { EmployeeDirectoryView } from "@/components/employees/employee-directory-view";
+import { EmployeeDirectoryView } from "@/components/employees-directory/employee-directory-view";
 
 export default function SuperAdminEmployeeDirectoryPage() {
     return (
