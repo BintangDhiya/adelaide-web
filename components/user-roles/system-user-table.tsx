@@ -16,9 +16,9 @@ import type { SystemRole, SystemUserItem } from "@/types/user-role";
 
 interface SystemUserTableProps {
     items: SystemUserItem[];
-    onRoleChange: (id: string, role: SystemRole) => void;
-    onToggleStatus: (item: SystemUserItem) => void;
-    onEdit: (item: SystemUserItem) => void;
+    onRequestRoleChange: (user: SystemUserItem, nextRole: SystemRole) => void;
+    onRequestStatusToggle: (user: SystemUserItem) => void;
+    onEdit: (user: SystemUserItem) => void;
 }
 
 function getInitials(name: string): string {
@@ -30,8 +30,8 @@ function getInitials(name: string): string {
 
 export function SystemUserTable({
                                     items,
-                                    onRoleChange,
-                                    onToggleStatus,
+                                    onRequestRoleChange,
+                                    onRequestStatusToggle,
                                     onEdit,
                                 }: SystemUserTableProps) {
     return (
@@ -112,9 +112,12 @@ export function SystemUserTable({
                                         <select
                                             aria-label={`Peran untuk ${user.name}`}
                                             value={user.role}
-                                            onChange={(e) =>
-                                                onRoleChange(user.id, e.target.value as SystemRole)
-                                            }
+                                            onChange={(e) => {
+                                                const nextRole = e.target.value as SystemRole;
+                                                if (nextRole !== user.role) {
+                                                    onRequestRoleChange(user, nextRole);
+                                                }
+                                            }}
                                             className="h-8 appearance-none rounded-md border border-slate-200 bg-white pl-2.5 pr-7 text-xs font-medium text-slate-800 hover:bg-slate-50 focus:border-slate-400 focus:outline-none cursor-pointer"
                                         >
                                             {SYSTEM_ROLE_OPTIONS.map((roleOption) => (
@@ -133,7 +136,7 @@ export function SystemUserTable({
                                             type="button"
                                             variant="outline"
                                             size="sm"
-                                            onClick={() => onToggleStatus(user)}
+                                            onClick={() => onRequestStatusToggle(user)}
                                             className="h-8 px-2.5 rounded-md border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                                         >
                                             {isActive ? "Deactivate" : "Activate"}
