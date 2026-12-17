@@ -190,7 +190,7 @@ export function EmployeeJobProfileView() {
 
                         <div className="space-y-3.5 pt-1">
                             {data.competencyBreakdown.map((item) => {
-                                const isEmerald = item.tone === "emerald";
+                                const isEmerald = item.score > 80;
                                 return (
                                     <div key={item.id} className="space-y-1.5">
                                         <div className="flex items-center justify-between gap-2 text-xs">
