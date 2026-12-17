@@ -154,26 +154,25 @@ export default function EmployeeDashboardPage() {
     const profileCompletion = 85;
 
     return (
-        <div className="max-w-[1400px] mx-auto space-y-6">
-            {/* Screen Header */}
+        <div className="max-w-[1400px] mx-auto space-y-4">
+            {/* Compact Header */}
             <div>
-                <p className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
-                    SCREEN – PEGAWAI
-                </p>
-                <div className="flex items-center gap-3 mt-1">
-                    <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-                        Dashboard Saya
-                    </h1>
-                    <span className="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
-            Data pribadi saja
-          </span>
-                </div>
+                <nav
+                    aria-label="Breadcrumb"
+                    className="text-xs text-slate-500 flex items-center gap-1.5"
+                >
+                    <span>Pegawai</span>
+                    <span>/</span>
+                    <span className="text-slate-700 font-medium">Dashboard Saya</span>
+                </nav>
+                <h1 className="text-xl font-semibold tracking-tight text-slate-900 mt-0.5">
+                    Dashboard Saya
+                </h1>
             </div>
 
-            {/* Outer Container */}
-            <div className="bg-white/70 border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-5">
+
                 {/* Greeting Header */}
-                <div className="bg-gradient-to-r from-[#F5F4FD] to-[#F8F6FE] border border-indigo-100/70 rounded-2xl px-6 py-4">
+                <div className="bg-gradient-to-r from-[#F5F4FD] to-[#F8F6FE] border border-indigo-100/70 rounded-md px-6 py-4">
                     <span className="text-xs font-medium text-slate-500">Dashboard</span>
                     <h2 className="text-2xl font-extrabold text-slate-900 mt-0.5 flex items-center gap-2">
                         <span>Halo, Rian</span>
@@ -184,12 +183,12 @@ export default function EmployeeDashboardPage() {
                 </div>
 
                 {/* Employee Profile Banner Card */}
-                <div className="relative overflow-hidden rounded-2xl bg-adelaide-gradient p-6 text-white shadow-md shadow-indigo-500/15">
+                <div className="relative overflow-hidden rounded-md bg-adelaide-gradient p-6 text-white shadow-md shadow-indigo-500/15">
                     {/* Decorative subtle ring */}
                     <div className="pointer-events-none absolute -right-12 -top-12 w-52 h-52 rounded-full border-[24px] border-white/10" />
 
                     <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
-                        <div className="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 text-xl font-bold tracking-wide">
+                        <div className="w-16 h-16 rounded-md bg-white/15 border border-white/25 flex items-center justify-center shrink-0 text-xl font-bold tracking-wide">
                             RS
                         </div>
 
@@ -233,7 +232,7 @@ export default function EmployeeDashboardPage() {
                 {/* Job Fit & AI Recommendation Row */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     {/* Job Fit Saya (7 cols) */}
-                    <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+                    <div className="lg:col-span-7 bg-white rounded-md border border-slate-200/80 p-6 shadow-2xs">
                         <div className="flex items-start gap-2.5 mb-5">
                             <span className="w-1 h-5 rounded-full bg-indigo-500 mt-0.5 shrink-0" />
                             <div>
@@ -277,7 +276,7 @@ export default function EmployeeDashboardPage() {
                     </div>
 
                     {/* Rekomendasi AI (5 cols) */}
-                    <div className="lg:col-span-5 bg-gradient-to-br from-[#F7F6FF] to-[#F3F5FE] rounded-2xl border border-indigo-100/90 p-6 shadow-2xs flex flex-col justify-between">
+                    <div className="lg:col-span-5 bg-gradient-to-br from-[#F7F6FF] to-[#F3F5FE] rounded-md border border-indigo-100/90 p-6 shadow-2xs flex flex-col justify-between">
                         <div className="space-y-4">
               <span className="inline-flex items-center gap-1.5 bg-indigo-600 text-white text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full shadow-2xs">
                 <Sparkles className="w-3 h-3" />
@@ -319,7 +318,7 @@ export default function EmployeeDashboardPage() {
                     {EMPLOYEE_KPIS.map((kpi) => (
                         <div
                             key={kpi.title}
-                            className="bg-white rounded-2xl border border-slate-200/80 border-t-2 border-t-blue-500 p-5 shadow-2xs flex flex-col justify-between"
+                            className="bg-white rounded-md border border-slate-200/80 border-t-2 border-t-blue-500 p-5 shadow-2xs flex flex-col justify-between"
                         >
               <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                 {kpi.title}
@@ -340,7 +339,7 @@ export default function EmployeeDashboardPage() {
                 {/* Bottom 2-Column Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                     {/* Pelatihan & Sertifikasi Mendatang */}
-                    <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+                    <div className="bg-white rounded-md border border-slate-200/80 p-6 shadow-2xs">
                         <div className="flex items-start gap-2.5 mb-5">
                             <span className="w-1 h-5 rounded-full bg-indigo-500 mt-0.5 shrink-0" />
                             <div>
@@ -386,7 +385,7 @@ export default function EmployeeDashboardPage() {
                     </div>
 
                     {/* Aktivitas Terbaru */}
-                    <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+                    <div className="bg-white rounded-md border border-slate-200/80 p-6 shadow-2xs">
                         <div className="flex items-start gap-2.5 mb-5">
                             <span className="w-1 h-5 rounded-full bg-indigo-500 mt-0.5 shrink-0" />
                             <div>
@@ -431,6 +430,5 @@ export default function EmployeeDashboardPage() {
                     </div>
                 </div>
             </div>
-        </div>
     );
 }
