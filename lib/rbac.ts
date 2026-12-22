@@ -16,6 +16,7 @@ const ADMIN_HR_ROUTES = [
     "/kompetensi",
     "/tna",
     "/sertifikasi",
+    "/job-fit",
 ];
 
 const SUPER_ADMIN_ROUTES = ["/super-admin"];

@@ -18,6 +18,7 @@ import {
     LogOut,
     ChevronsUpDown,
     ShieldCheck,
+    Gauge,
     type LucideIcon,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -68,6 +69,7 @@ const ROLE_NAVIGATION: Record<UserRole, RoleNavigationConfig> = {
             { label: "Direktori Kompetensi", href: "/kompetensi", icon: Monitor },
             { label: "TNA", href: "/tna", icon: Target },
             { label: "Skema Sertifikasi", href: "/sertifikasi", icon: Award },
+            { label: "Job Fit", href: "/job-fit", icon: Gauge },
         ],
     },
     SUPER_ADMIN: {

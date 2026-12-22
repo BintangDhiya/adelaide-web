@@ -16,6 +16,7 @@ const PROTECTED_PREFIXES = [
     "/sertifikasi",
     "/super-admin",
     "/employee",
+    "/job-fit",
 ];
 
 function parseRole(value?: string): UserRole | null {
@@ -65,5 +66,6 @@ export const config = {
         "/sertifikasi/:path*",
         "/super-admin/:path*",
         "/employee/:path*",
+        "/job-fit",
     ],
 };
